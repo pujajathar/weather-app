@@ -77,3 +77,9 @@ button {
 .forecast-card h2 {
   margin: 15px 0;
 }
+
+.error-message {
+  color: red;
+  font-weight: bold;
+  margin: 15px 0;
+}
