@@ -8,6 +8,52 @@ function App() {
   const [loading, setloading] = useState(false);
   const [error, setError] = useState("");
 
+   // Fetches current weather when the user searches
+  const searchWeather = async () => {
+    if (!city.trim()) {
+      setError("Please enter a city name.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    setWeather(null);
+
+    try {
+      // Gets the API key from the .env file
+      const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
+
+      if (!API_KEY) {
+        throw new Error("API key is missing. Check your .env file.");
+      }
+
+      // Sends a request to OpenWeather
+      const response = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
+      );
+
+      // Handles unsuccessful API responses
+      if (!response.ok) {
+        throw new Error(
+          response.status === 404
+            ? "City not found. Try another city."
+            : `Weather request failed (${response.status}). Check your API key.`
+        );
+      }
+
+      // Converts the response into JSON
+      const data = await response.json();
+
+      // Saves the weather data
+      setWeather(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      // Stops the loading state
+      setLoading(false);
+    }
+  };
+  
   return (
     <div className="weather-app">
       <h1>🌤️ Weather App</h1>
