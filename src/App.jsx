@@ -5,7 +5,7 @@ import "./App.css";
 function App() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
-  const [loading, setloading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
    // Fetches current weather when the user searches
@@ -73,52 +73,36 @@ function App() {
         </button>
       </div>
 
-      <div className="current-weather">
-        <h2>Current Weather</h2>
-        <h1>☀️  -- °C</h1>
-        <p>City name</p>
-        <p>Weather condition</p>
+       {error && <p className="error-message">{error}</p>}
 
-        <div className="weather-details">
-          <p>💧 Humidity: -- %</p>
-          <p>💨 Wind Speed: -- km/h</p>
+      {weather && (
+        <div className="current-weather">
+          <h2>Current Weather</h2>
+
+          <h1>
+            <img
+              src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
+              alt={weather.weather[0].description}
+            />
+            {Math.round(weather.main.temp)} °C
+          </h1>
+
+          <p>
+            {weather.name}, {weather.sys.country}
+          </p>
+
+          <p>{weather.weather[0].description}</p>
+
+          <div className="weather-details">
+            <p>💧 Humidity: {weather.main.humidity}%</p>
+            <p>💨 Wind Speed: {weather.wind.speed} m/s</p>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="forecast">
         <h2>5-Day Forecast</h2>
-
-        <div className="forecast-list">
-          <div className="forecast-card">
-            <h3>Day 1</h3>
-            <h2>☀️</h2>
-            <p>-- °C</p>
-          </div>
-
-          <div className="forecast-card">
-            <h3>Day 2</h3>
-            <h2>🌤️</h2>
-            <p>-- °C</p>
-          </div>
-
-          <div className="forecast-card">
-            <h3>Day 3</h3>
-            <h2>🌧️</h2>
-            <p>-- °C</p>
-          </div>
-
-          <div className="forecast-card">
-            <h3>Day 4</h3>
-            <h2>⛅</h2>
-            <p>-- °C</p>
-          </div>
-
-          <div className="forecast-card">
-            <h3>Day 5</h3>
-            <h2>☀️</h2>
-            <p>-- °C</p>
-          </div>
-        </div>
+        <p>Coming next!</p>
       </div>
     </div>
   );
