@@ -4,6 +4,9 @@ import "./App.css";
 
 function App() {
   const [city, setCity] = useState("");
+  const [weather, setWeather] = useState(null);
+  const [loading, setloading] = useState(false);
+  const [error, setError] = useState("");
 
   return (
     <div className="weather-app">
