@@ -8,6 +8,9 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Stores the 5-day forecast data
+const [forecast, setForecast] = useState([]);
+
    // Fetches current weather when the user searches
   const searchWeather = async () => {
     if (!city.trim()) {
