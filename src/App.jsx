@@ -53,7 +53,7 @@ function App() {
       setLoading(false);
     }
   };
-  
+
   return (
     <div className="weather-app">
       <h1>🌤️ Weather App</h1>
@@ -68,7 +68,9 @@ function App() {
           onChange={(e) => setCity(e.target.value)}
         />
 
-        <button>Search</button>
+        <button onClick={searchWeather} disabled={loading}>
+          {loading ? "Searching..." : "Search"}
+        </button>
       </div>
 
       <div className="current-weather">
