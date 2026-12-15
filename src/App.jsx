@@ -136,11 +136,41 @@ const dailyForecast = Object.values(
         </div>
       )}
 
-      <div className="forecast">
-        <h2>5-Day Forecast</h2>
-        <p>Coming next!</p>
-      </div>
-    </div>
+
+<div className="forecast">
+  <h2>5-Day Forecast</h2>
+
+  <div className="forecast-list">
+    {dailyForecast.map((day, index) => {
+      // Gets the first forecast entry for the day
+      const dayWeather = day[0];
+
+      // Formats the date
+      const date = new Date(dayWeather.dt_txt);
+
+      return (
+        <div className="forecast-card" key={dayWeather.dt}>
+          <h3>
+            {date.toLocaleDateString("en-US", {
+              weekday: "short",
+            })}
+          </h3>
+
+          <img
+            src={`https://openweathermap.org/img/wn/${dayWeather.weather[0].icon}@2x.png`}
+            alt={dayWeather.weather[0].description}
+          />
+
+          <p>{Math.round(dayWeather.main.temp)} °C</p>
+
+          <p>{dayWeather.weather[0].description}</p>
+        </div>
+      );
+    })}
+  </div>
+ </div>
+
+</div>
   );
 }
 
