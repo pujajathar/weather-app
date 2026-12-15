@@ -142,8 +142,19 @@ const dailyForecast = Object.values(
 
   <div className="forecast-list">
     {dailyForecast.map((day, index) => {
-      // Gets the first forecast entry for the day
-      const dayWeather = day[0];
+
+    // Gets the first forecast entry for the day
+    const dayWeather = day[0];
+
+    // Finds the highest temperature for the day
+    const highTemp = Math.max(
+      ...day.map((item) => item.main.temp_max)
+    );
+
+    // Finds the lowest temperature for the day
+    const lowTemp = Math.min(
+      ...day.map((item) => item.main.temp_min)
+  );
 
       // Formats the date
       const date = new Date(dayWeather.dt_txt);
@@ -161,9 +172,15 @@ const dailyForecast = Object.values(
             alt={dayWeather.weather[0].description}
           />
 
-          <p>{Math.round(dayWeather.main.temp)} °C</p>
+        <p>
+          High: {Math.round(highTemp)}°C
+        </p>
 
-          <p>{dayWeather.weather[0].description}</p>
+        <p>
+          Low: {Math.round(lowTemp)}°C
+        </p>
+        
+        <p>{dayWeather.weather[0].description}</p>
         </div>
       );
     })}
