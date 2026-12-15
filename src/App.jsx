@@ -47,6 +47,22 @@ const [forecast, setForecast] = useState([]);
       // Converts the response into JSON
       const data = await response.json();
 
+    // Fetches 5-day forecast data in 3-hour intervals
+  const forecastResponse = await fetch(
+    `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
+  );
+
+  // Checks whether the forecast request was successful
+  if (!forecastResponse.ok) {
+    throw new Error("Unable to fetch forecast data.");
+  }
+
+  // Converts forecast response into JSON
+  const forecastData = await forecastResponse.json();
+
+  // Saves the forecast list
+  setForecast(forecastData.list);
+
       // Saves the weather data
       setWeather(data);
     } catch (err) {
