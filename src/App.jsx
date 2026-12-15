@@ -73,6 +73,23 @@ const [forecast, setForecast] = useState([]);
     }
   };
 
+  // Groups forecast entries by date
+const dailyForecast = Object.values(
+  forecast.reduce((days, item) => {
+    const date = item.dt_txt.split(" ")[0];
+
+    // Creates a group for each date
+    if (!days[date]) {
+      days[date] = [];
+    }
+
+    // Adds forecast entry to its date
+    days[date].push(item);
+
+    return days;
+  }, {})
+).slice(0, 5);
+
   return (
     <div className="weather-app">
       <h1>🌤️ Weather App</h1>
