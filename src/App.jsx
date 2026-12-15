@@ -96,7 +96,13 @@ const dailyForecast = Object.values(
 
       <p>Check current weather and 5-day forecast</p>
 
-      <div className="search-box">
+      <form
+  className="search-box"
+  onSubmit={(e) => {
+    e.preventDefault();
+    searchWeather();
+  }}
+>
         <input
           type="text"
           placeholder="Enter city name..."
@@ -104,10 +110,10 @@ const dailyForecast = Object.values(
           onChange={(e) => setCity(e.target.value)}
         />
 
-        <button onClick={searchWeather} disabled={loading}>
-          {loading ? "Searching..." : "Search"}
-        </button>
-      </div>
+       <button type="submit" disabled={loading}>
+  {loading ? "Searching..." : "Search"}
+</button>
+      </form>
 
        {error && <p className="error-message">{error}</p>}
 
@@ -179,7 +185,7 @@ const dailyForecast = Object.values(
         <p>
           Low: {Math.round(lowTemp)}°C
         </p>
-        
+
         <p>{dayWeather.weather[0].description}</p>
         </div>
       );
