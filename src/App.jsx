@@ -49,7 +49,7 @@ const [forecast, setForecast] = useState([]);
 
     // Fetches 5-day forecast data in 3-hour intervals
   const forecastResponse = await fetch(
-  `/.netlify/functions/weather?city=${encodeURIComponent(city)}`  
+  `/.netlify/functions/weather?city=${encodeURIComponent(city)}&type=forecast`  
   );
 
   // Checks whether the forecast request was successful
