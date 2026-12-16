@@ -58,7 +58,7 @@ The application allows users to search for a city and view its current weather a
 4. Create a `.env` file in the project root:
 
    ```env
-   VITE_WEATHER_API_KEY=your_api_key_here
+   OPENWEATHER_API_KEY=your_api_key_here
    ```
 
 5. Start the development server:
@@ -69,13 +69,33 @@ The application allows users to search for a city and view its current weather a
 
 6. Open the local URL displayed in your terminal.
 
+
 ## 🔑 API Configuration
 
 This project uses the [OpenWeather API](https://openweathermap.org/api) to retrieve current weather and 5-day forecast information.
 
-You need an API key from OpenWeather to use the application.
+An API key from OpenWeather is required to use the application.
 
-**Note:** Keep your API key private. Never commit your `.env` file to GitHub.
+### Environment Variables
+
+The application uses Netlify Serverless Functions to securely handle OpenWeather API requests.
+
+**For local development:**
+
+Create a `.env` file in the project root:
+
+```env
+OPENWEATHER_API_KEY=your_openweather_api_key
+```
+
+**For production:**
+
+Configure `OPENWEATHER_API_KEY` in your Netlify site's Environment Variables.
+
+The API key is accessed through the Netlify Function and is not included in the React frontend.
+
+**Important:** Never commit your `.env` file or expose your API key on GitHub.
+
 
 ## 📚 What I Learned
 
