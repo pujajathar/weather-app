@@ -23,12 +23,6 @@ const [forecast, setForecast] = useState([]);
     setWeather(null);
 
     try {
-      // Gets the API key from the .env file
-      const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
-
-      if (!API_KEY) {
-        throw new Error("API key is missing. Check your .env file.");
-      }
 
       // Sends a request to OpenWeather
       const response = await fetch(
