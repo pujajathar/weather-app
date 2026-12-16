@@ -167,11 +167,19 @@ const dailyForecast = Object.values(
 
       return (
         <div className="forecast-card" key={dayWeather.dt}>
-          <h3>
-            {date.toLocaleDateString("en-US", {
-              weekday: "short",
-            })}
-          </h3>
+
+      <h3>
+        {date.toLocaleDateString("en-US", {
+          weekday: "short",
+        })}
+      </h3>
+
+      <p>
+        {date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        })}
+      </p>
 
           <img
             src={`https://openweathermap.org/img/wn/${dayWeather.weather[0].icon}@2x.png`}
