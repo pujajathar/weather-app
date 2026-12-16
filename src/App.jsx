@@ -49,7 +49,7 @@ const [forecast, setForecast] = useState([]);
 
     // Fetches 5-day forecast data in 3-hour intervals
   const forecastResponse = await fetch(
-    `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
+  `/.netlify/functions/weather?city=${encodeURIComponent(city)}`  
   );
 
   // Checks whether the forecast request was successful
