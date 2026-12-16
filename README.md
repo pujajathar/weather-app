@@ -1,30 +1,37 @@
 # 🌤️ Weather App
 
-A simple and responsive Weather App built using React and JavaScript. Search for any city and get real-time weather information using the OpenWeather API.
+A responsive weather application built using React, JavaScript, and CSS. Users can search for any city to view current weather conditions and a 5-day weather forecast using the OpenWeather API.
 
 ## ✨ Features
 
-- Search weather by city name
-- Display current temperature in Celsius
-- Show weather conditions with icons
-- Display humidity
-- Display wind speed
-- Loading state while fetching weather data
-- Error handling for invalid city names
-- API key managed using environment variables
+- Search weather by city name.
+- Search using the Search button or Enter key.
+- Display current temperature in Celsius.
+- Show weather conditions with dynamic weather icons.
+- Display humidity and wind speed.
+- Fetch real-time weather information from OpenWeather API.
+- Display a 5-day weather forecast.
+- Show weekday and calendar date for each forecast card.
+- Display daily high and low temperatures.
+- Loading indicator while fetching weather data.
+- Error handling for invalid city names and API errors.
+- Responsive design for desktop, tablet, and mobile devices.
 
 ## 🛠️ Technologies Used
 
 - React
-- JavaScript
-- HTML
-- CSS
-- OpenWeather API
+- JavaScript (ES6+)
+- HTML5
+- CSS3
 - Vite
+- OpenWeather API
+- React Hooks (`useState`)
+- Fetch API
+- Async/Await
 
 ## 📸 Application Preview
 
-The application displays current weather information based on the city entered by the user.
+The application allows users to search for a city and view its current weather and upcoming 5-day forecast.
 
 ## ⚙️ Installation and Setup
 
@@ -46,7 +53,7 @@ The application displays current weather information based on the city entered b
    npm install
    ```
 
-4. Create a `.env` file in the project root and add your OpenWeather API key:
+4. Create a `.env` file in the project root:
 
    ```env
    VITE_WEATHER_API_KEY=your_api_key_here
@@ -62,19 +69,31 @@ The application displays current weather information based on the city entered b
 
 ## 🔑 API Configuration
 
-This project uses the [OpenWeather API](https://openweathermap.org/api) to retrieve current weather information.
+This project uses the [OpenWeather API](https://openweathermap.org/api) to retrieve current weather and 5-day forecast information.
 
-You need an API key to use the weather search functionality.
+You need an API key from OpenWeather to use the application.
 
-**Note:** Never commit your `.env` file or expose your actual API key in your GitHub repository.
+**Note:** Keep your API key private. Never commit your `.env` file to GitHub.
+
+## 📚 What I Learned
+
+- Managing component state using React `useState`.
+- Fetching data from external APIs using `fetch()`.
+- Working with asynchronous JavaScript using `async/await`.
+- Handling API errors using `try/catch`.
+- Managing loading and error states.
+- Using environment variables in Vite.
+- Processing and grouping forecast data by date.
+- Rendering dynamic components using `.map()`.
+- Creating responsive layouts using CSS media queries.
 
 ## 🚀 Future Improvements
 
-- Add a 5-day weather forecast
-- Display daily weather icons and temperatures
-- Improve responsive design
-- Add additional weather details
+- Add location-based weather search.
+- Add Celsius and Fahrenheit conversion.
+- Improve weather animations and UI.
+- Add additional weather details.
 
 ## 👩‍💻 Author - Puja J.
 
-Created as a hands-on React project to practice API integration, React state management, and asynchronous JavaScript.
+Created as a hands-on React project to practice API integration, state management, asynchronous JavaScript, and responsive web design.
