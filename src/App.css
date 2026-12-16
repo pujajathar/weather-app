@@ -83,3 +83,47 @@ button {
   font-weight: bold;
   margin: 15px 0;
 }
+
+/* Responsive layout for tablets and mobile devices */
+@media (max-width: 768px) {
+  .weather-app {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .forecast-list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .forecast-card {
+    flex: 1 1 120px;
+  }
+}
+
+/* Mobile screen adjustments */
+@media (max-width: 480px) {
+  .weather-app {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input,
+  .search-box button {
+    width: 100%;
+  }
+
+  .current-weather h1 {
+    font-size: 28px;
+  }
+
+  .forecast-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
