@@ -1,9 +1,10 @@
 
 exports.handler = async (event) => {
-  // Get the city from the URL query string
+  // Get city and request type from URL
   const city = event.queryStringParameters?.city;
+  const type = event.queryStringParameters?.type || "weather";
 
-  // Check that a city was provided
+  // Validate city
   if (!city) {
     return {
       statusCode: 400,
@@ -11,7 +12,15 @@ exports.handler = async (event) => {
     };
   }
 
-  // Get the private API key from Netlify
+  // Validate request type
+  if (!["weather", "forecast"].includes(type)) {
+    return {
+      statusCode: 400,
+      body: JSON.stringify({ message: "Invalid weather request." }),
+    };
+  }
+
+  // Get private API key
   const apiKey = process.env.OPENWEATHER_API_KEY;
 
   if (!apiKey) {
@@ -22,9 +31,12 @@ exports.handler = async (event) => {
   }
 
   try {
-    // Request weather data from OpenWeather
+    // Choose the OpenWeather endpoint
+    const endpoint =
+      type === "forecast" ? "forecast" : "weather";
+
     const response = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`
+      `https://api.openweathermap.org/data/2.5/${endpoint}?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`
     );
 
     const data = await response.json();
@@ -36,7 +48,9 @@ exports.handler = async (event) => {
   } catch (error) {
     return {
       statusCode: 500,
-      body: JSON.stringify({ message: "Unable to fetch weather data." }),
+      body: JSON.stringify({
+        message: "Unable to fetch weather data.",
+      }),
     };
   }
 };
