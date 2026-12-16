@@ -31,6 +31,8 @@ A responsive weather application built using React, JavaScript, and CSS. Users c
 
 ## 📸 Application Preview
 
+![Weather App Preview](public/images/weather-app-preview.png)
+
 The application allows users to search for a city and view its current weather and upcoming 5-day forecast.
 
 ## ⚙️ Installation and Setup
