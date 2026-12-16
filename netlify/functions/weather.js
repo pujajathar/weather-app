@@ -1,5 +1,5 @@
 
-export async function handler(event) {
+export const handler = async(event) => {
   // Get city and request type from URL
   const city = event.queryStringParameters?.city;
   const type = event.queryStringParameters?.type || "weather";

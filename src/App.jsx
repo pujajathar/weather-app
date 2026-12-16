@@ -26,8 +26,8 @@ const [forecast, setForecast] = useState([]);
 
       // Sends a request to OpenWeather
       const response = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`
-      );
+      `/.netlify/functions/weather?city=${encodeURIComponent(city)}`
+    );
 
       // Handles unsuccessful API responses
       if (!response.ok) {
