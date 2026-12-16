@@ -2,6 +2,9 @@
 
 A responsive weather application built using React, JavaScript, and CSS. Users can search for any city to view current weather conditions and a 5-day weather forecast using the OpenWeather API.
 
+## 🌐 Live Demo 
+  [View Weather App](https://5dayweather.netlify.app/)
+
 ## ✨ Features
 
 - Search weather by city name.
